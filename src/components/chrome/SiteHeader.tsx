@@ -9,6 +9,7 @@ import { KineticRollerLink } from "@/components/ui/KineticRollerLink";
 import { StartProjectButton } from "@/components/ui/StartProjectButton";
 import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
 import { useSmoothScroll } from "@/providers/SmoothScrollProvider";
+import { setOverlayOpen } from "@/providers/WebGLStateStore";
 
 /**
  * Two stacked fixed layers share one 12-column grid:
@@ -44,12 +45,14 @@ export function SiteHeader() {
     if (!menuOpen) return;
     const triggerButton = menuButtonRef.current;
     setScrollLocked(true);
+    setOverlayOpen(true);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMenuOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
+      setOverlayOpen(false);
       setScrollLocked(false);
 
       const target = pendingTargetRef.current;
@@ -134,7 +137,7 @@ export function SiteHeader() {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               onClick={() => setMenuOpen((v) => !v)}
-              className="pressable pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/15 bg-ink/80 px-4 type-xs font-medium text-paper backdrop-blur-md md:hidden"
+              className="pressable pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/15 bg-[#080F24]/92 px-4 type-xs font-medium text-paper md:hidden"
             >
               {menuOpen ? (
                 <X className="size-4" weight="bold" aria-hidden="true" />

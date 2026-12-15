@@ -40,23 +40,24 @@ export function CapabilitiesSection() {
         (ctx) => {
           const { reduce } = ctx.conditions as { reduce: boolean };
           if (reduce) {
-            gsap.set(words, { opacity: 1, filter: "none" });
+            gsap.set(words, { opacity: 1, y: 0 });
             return;
           }
 
           gsap.fromTo(
             words,
-            { opacity: 0.14, filter: "blur(5px)" },
+            { opacity: 0.16, y: 8, force3D: true },
             {
               opacity: 1,
-              filter: "blur(0px)",
+              y: 0,
+              force3D: true,
               ease: "none",
               stagger: 0.04,
               scrollTrigger: {
                 trigger: intro,
                 start: "top 84%",
                 end: "bottom 58%",
-                scrub: 0.5,
+                scrub: true,
               },
             }
           );
@@ -89,7 +90,7 @@ export function CapabilitiesSection() {
               <span
                 key={`${word}-${idx}`}
                 data-cap-word
-                className="inline-block will-change-[opacity,filter]"
+                className="inline-block"
               >
                 {word}&nbsp;
               </span>
@@ -125,7 +126,10 @@ export function CapabilitiesSection() {
       </div>
 
       {/* 3-column WebGL-cutout capability cards */}
-      <div className="grid grid-cols-1 border-y border-line lg:grid-cols-3">
+      <div
+        data-webgl-exposed="true"
+        className="grid grid-cols-1 border-y border-line lg:grid-cols-3"
+      >
         {capabilities.map((cap, idx) => (
           <article
             key={cap.id}

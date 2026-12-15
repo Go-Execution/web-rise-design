@@ -10,7 +10,7 @@ export function AvailabilityBadge({ className = "" }: { className?: string }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-[0.75em] rounded-full border border-white/12 bg-ink/70 py-[0.65em] pl-[0.85em] pr-[1.1em] font-mono type-2xs font-medium uppercase text-paper backdrop-blur-md ${className}`}
+      className={`inline-flex items-center gap-[0.75em] rounded-full border border-white/12 bg-[#080F24]/92 py-[0.65em] pl-[0.85em] pr-[1.1em] font-mono type-2xs font-medium uppercase text-paper ${className}`}
     >
       <span className="relative grid size-[0.7em] place-items-center" aria-hidden="true">
         <span

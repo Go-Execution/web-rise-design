@@ -31,6 +31,7 @@ export function SiteFooter() {
   return (
     <footer
       id="site-footer"
+      data-webgl-exposed="true"
       ref={footerRef}
       className="relative z-20 flex min-h-[100dvh] flex-col justify-between pt-[var(--space-xl)] pb-[var(--space-sm)] text-paper"
     >

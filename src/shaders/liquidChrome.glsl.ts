@@ -7,6 +7,13 @@ export const liquidChromeVertexShader = /* glsl */ `
   }
 `;
 
+/**
+ * Analytical-gradient 3D simplex liquid-chrome shader coupled to the live
+ * 256x256 2D ping-pong fluid wave FBO (uRippleMap).
+ *
+ * GPU budget: only 3 simplex evaluations per pixel (down from 16 in v1),
+ * returning exact analytical surface derivatives + real-time water wave ripples.
+ */
 export const liquidChromeFragmentShader = /* glsl */ `
   precision highp float;
 
@@ -15,11 +22,12 @@ export const liquidChromeFragmentShader = /* glsl */ `
   uniform float uTime;
   uniform vec2 uResolution;
   uniform vec2 uPointer;
-  uniform float uPointerVelocity;
   uniform float uScroll;
   uniform float uIridescence;
+  uniform sampler2D uRippleMap;
+  uniform vec2 uRippleTexel;
+  uniform float uRippleEncoded;
 
-  // Ashima 3D Simplex Noise
   vec4 permute(vec4 x) {
     return mod(((x * 34.0) + 1.0) * x, 289.0);
   }
@@ -28,7 +36,8 @@ export const liquidChromeFragmentShader = /* glsl */ `
     return 1.79284291400159 - 0.85373472095314 * r;
   }
 
-  float snoise(vec3 v) {
+  // Returns vec4(dNoise/dx, dNoise/dy, dNoise/dz, noiseValue) in a single lattice pass
+  vec4 snoiseGrad(vec3 v) {
     const vec2 C = vec2(1.0 / 6.0, 1.0 / 3.0);
     const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
 
@@ -87,34 +96,20 @@ export const liquidChromeFragmentShader = /* glsl */ `
     p3 *= norm.w;
 
     vec4 m = max(0.6 - vec4(dot(x0, x0), dot(x1, x1), dot(x2, x2), dot(x3, x3)), 0.0);
-    m = m * m;
-    return 42.0 * dot(m * m, vec4(dot(p0, x0), dot(p1, x1), dot(p2, x2), dot(p3, x3)));
+    vec4 m2 = m * m;
+    vec4 m4 = m2 * m2;
+    vec4 pdotx = vec4(dot(p0, x0), dot(p1, x1), dot(p2, x2), dot(p3, x3));
+
+    vec4 temp = m2 * m * pdotx;
+    vec3 grad = -8.0 * (temp.x * x0 + temp.y * x1 + temp.z * x2 + temp.w * x3);
+    grad += m4.x * p0 + m4.y * p1 + m4.z * p2 + m4.w * p3;
+    grad *= 42.0;
+
+    return vec4(grad, 42.0 * dot(m4, pdotx));
   }
 
-  // Domain-warped viscous liquid heightfield
-  float liquidSurface(vec2 p, float t) {
-    vec2 flow = vec2(
-      snoise(vec3(p * 0.85, t * 0.14)),
-      snoise(vec3(p * 0.85 + vec2(4.2, -2.7), t * 0.14))
-    );
-
-    vec2 warp = p + flow * 0.68;
-    float waveA = snoise(vec3(warp * 1.15, t * 0.19));
-    float waveB = snoise(vec3(warp * 2.15 - flow * 0.45, t * 0.25)) * 0.42;
-
-    // Pointer interactive wake depression & ripple
-    vec2 pointerPos = uPointer * vec2(uResolution.x / max(uResolution.y, 1.0), 1.0);
-    float dist = length(p - pointerPos);
-    float wake = exp(-dist * dist * 4.5) * (0.22 + uPointerVelocity * 0.45);
-    float ripple = sin(dist * 16.0 - t * 4.5) * exp(-dist * 3.4) * (0.04 + uPointerVelocity * 0.12);
-
-    return waveA + waveB + wake + ripple;
-  }
-
-  float hash12(vec2 p) {
-    vec3 p3 = fract(vec3(p.xyx) * 0.1031);
-    p3 += dot(p3, p3.yzx + 33.33);
-    return fract((p3.x + p3.y) * p3.z);
+  float decodeScalar(float v) {
+    return uRippleEncoded > 0.5 ? (v - 0.5) * 2.0 : v;
   }
 
   void main() {
@@ -122,68 +117,96 @@ export const liquidChromeFragmentShader = /* glsl */ `
     vec2 p = (vUv - 0.5) * 2.0;
     p.x *= aspect;
 
-    // Gentle scroll drift along liquid folds
-    vec2 scrolledP = p + vec2(uScroll * 0.08, -uScroll * 0.24);
+    // Sample live 2D fluid wave & advection FBO
+    vec4 ripRaw = texture2D(uRippleMap, vUv);
+    vec4 ripC = uRippleEncoded > 0.5 ? (ripRaw - 0.5) * 2.0 : ripRaw;
+
+    vec2 tap = uRippleTexel * 1.6;
+    float hL = decodeScalar(texture2D(uRippleMap, vUv - vec2(tap.x, 0.0)).r);
+    float hR = decodeScalar(texture2D(uRippleMap, vUv + vec2(tap.x, 0.0)).r);
+    float hD = decodeScalar(texture2D(uRippleMap, vUv - vec2(0.0, tap.y)).r);
+    float hU = decodeScalar(texture2D(uRippleMap, vUv + vec2(0.0, tap.y)).r);
+
+    vec2 ripGrad = vec2(
+      (hR - hL) / (3.2 * uRippleTexel.x * aspect),
+      (hU - hD) / (3.2 * uRippleTexel.y)
+    ) * 0.275;
+
+    vec2 fluidDrag = ripC.ba;
+
+    // Advect domain coordinates by cursor fluid drag + scroll
+    vec2 sp = p + vec2(uScroll * 0.08, -uScroll * 0.24) - fluidDrag * 0.56;
     float t = uTime;
 
-    float eps = 0.012;
-    float hC = liquidSurface(scrolledP, t);
-    float hX = liquidSurface(scrolledP + vec2(eps, 0.0), t);
-    float hY = liquidSurface(scrolledP + vec2(0.0, eps), t);
-    float hX2 = liquidSurface(scrolledP - vec2(eps, 0.0), t);
+    // 1. Divergence-free curl warp field (1 simplex call)
+    vec4 warpField = snoiseGrad(vec3(sp * 0.78, t * 0.13));
+    vec2 curlFlow = vec2(warpField.y, -warpField.x) * 0.32 + vec2(warpField.w * 0.42);
 
-    vec3 normal = normalize(vec3(-(hX - hC) / eps * 0.55, -(hY - hC) / eps * 0.55, 1.0));
-    float curvature = clamp(abs((hX - 2.0 * hC + hX2) / (eps * eps)) * 0.06, 0.0, 1.0);
+    // 2. Primary + secondary liquid-mercury swells (2 simplex calls)
+    vec2 warpedA = sp + curlFlow * 0.65;
+    vec4 waveA = snoiseGrad(vec3(warpedA * 1.12, t * 0.18));
+
+    vec2 warpedB = warpedA * 2.08 - curlFlow * 0.38;
+    vec4 waveB = snoiseGrad(vec3(warpedB, t * 0.24));
+
+    // Gentle magnetic surface tension depression around resting pointer
+    vec2 pointerPos = uPointer * vec2(aspect, 1.0);
+    vec2 dPtr = p - pointerPos;
+    float ptrDistSq = dot(dPtr, dPtr);
+    float ptrTension = exp(-ptrDistSq * 3.8) * 0.14;
+    vec2 ptrGrad = -2.0 * 3.8 * dPtr * ptrTension;
+
+    float hSurface = waveA.w + waveB.w * 0.42 + ptrTension + ripC.r * 0.95;
+    vec2 baseGrad = waveA.xy * 1.12 + waveB.xy * (0.42 * 2.08) + ptrGrad;
+    vec2 totalGrad = baseGrad * 0.52 + ripGrad * 1.12;
+
+    vec3 normal = normalize(vec3(-totalGrad, 1.0));
+    float slope = clamp(length(totalGrad) * 0.28, 0.0, 1.0);
+    float rippleCrest = clamp(length(ripGrad) * 0.36, 0.0, 1.0);
 
     vec3 viewDir = normalize(vec3(-p * 0.28, 1.0));
-
-    // Studio key & rim lights matching CRZ.STUDIO liquid-mercury contrast
     vec3 keyDir = normalize(vec3(0.62, 0.55, 0.56));
     vec3 rimDir = normalize(vec3(-0.75, -0.35, 0.55));
 
-    vec3 halfKey = normalize(keyDir + viewDir);
-    vec3 halfRim = normalize(rimDir + viewDir);
+    float nhKey = max(dot(normal, normalize(keyDir + viewDir)), 0.0);
+    float nhRim = max(dot(normal, normalize(rimDir + viewDir)), 0.0);
 
-    float specKey = pow(max(dot(normal, halfKey), 0.0), 42.0);
-    float specBroad = pow(max(dot(normal, halfKey), 0.0), 9.0);
-    float specRim = pow(max(dot(normal, halfRim), 0.0), 26.0);
+    float specBroad = pow(nhKey, 9.0);
+    float specKey = pow(nhKey, 44.0);
+    float specRim = pow(nhRim, 26.0);
     float fresnel = pow(1.0 - max(dot(normal, viewDir), 0.0), 3.4);
 
-    // Web Rise Design Midnight Navy palette (#040814 -> #080F24 -> #101E46)
     vec3 deepShadow = vec3(0.016, 0.031, 0.078);
     vec3 midnightNavy = vec3(0.031, 0.059, 0.141);
     vec3 chromeSheen = vec3(0.955, 0.972, 1.000);
 
-    // Brand prismatic accents (#246BFD Electric Blue, #7C3AED Vivid Violet, #38D9FF Electric Cyan)
     vec3 electricBlue = vec3(0.141, 0.420, 0.992);
     vec3 vividViolet  = vec3(0.486, 0.227, 0.929);
-    vec3 electricCyan = vec3(0.220, 0.851, 1.000);
+    vec3 electricCyan = vec3(0.220, 0.851, 0.996);
 
     float diffuse = smoothstep(-0.35, 0.85, dot(normal, keyDir));
-    vec3 baseCol = mix(deepShadow, midnightNavy, diffuse * 0.85 + 0.15);
+    vec3 col = mix(deepShadow, midnightNavy, diffuse * 0.85 + 0.15);
 
-    // Chrome liquid folds
-    baseCol += chromeSheen * (specBroad * 0.24 + specKey * 0.86 + specRim * 0.34);
-    baseCol += mix(electricBlue, chromeSheen, 0.72) * fresnel * 0.26;
+    col += chromeSheen * (specBroad * 0.24 + specKey * 0.88 + specRim * 0.36);
+    col += mix(electricBlue, chromeSheen, 0.72) * fresnel * 0.26;
 
-    // Continuous normal projection avoids any atan() +/-PI branch-cut seam
-    float phase = normal.x * 2.4 + normal.y * 1.9 + hC * 3.2 + t * 0.35;
+    float phase = normal.x * 2.4 + normal.y * 1.9 + hSurface * 3.1 + t * 0.35;
     vec3 prism = mix(electricBlue, vividViolet, 0.5 + 0.5 * sin(phase));
     prism = mix(prism, electricCyan, 0.5 + 0.5 * cos(phase * 1.25 - 0.9));
 
-    float ridgeMask = smoothstep(0.12, 0.78, curvature + fresnel * 0.55) * (specBroad * 0.9 + fresnel * 0.75);
-    baseCol += prism * ridgeMask * uIridescence * 1.25;
+    float ridgeMask = smoothstep(0.10, 0.76, slope + fresnel * 0.55) * (specBroad * 0.9 + fresnel * 0.75);
+    col += prism * ridgeMask * uIridescence * 1.25;
 
-    // Subtle radial vignette + single-pass film grain
+    // Glossy wave-crest caustics while keeping wave troughs deep Midnight Navy for text contrast
+    float crestSheen = pow(rippleCrest, 1.85);
+    col += prism * crestSheen * (0.22 + uIridescence * 0.22);
+    col += chromeSheen * pow(rippleCrest, 2.4) * 0.24;
+
     float vignette = smoothstep(1.65, 0.32, length(p * vec2(0.75, 0.92)));
-    baseCol *= mix(0.66, 1.04, vignette);
+    col *= mix(0.66, 1.04, vignette);
 
-    float grain = (hash12(gl_FragCoord.xy + fract(t) * 100.0) - 0.5) * 0.022;
-    baseCol += grain;
+    col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
 
-    // Soft ACES-style highlight roll-off
-    baseCol = (baseCol * (2.51 * baseCol + 0.03)) / (baseCol * (2.43 * baseCol + 0.59) + 0.14);
-
-    gl_FragColor = vec4(clamp(baseCol, 0.0, 1.0), 1.0);
+    gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
   }
 `;

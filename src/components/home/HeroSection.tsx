@@ -26,9 +26,8 @@ export function HeroSection() {
   const rise = (delay: number): React.CSSProperties => ({
     opacity: ready ? 1 : 0,
     transform: ready ? "translate3d(0,0,0)" : "translate3d(0,18px,0)",
-    filter: ready ? "blur(0px)" : "blur(6px)",
-    transitionProperty: "opacity, transform, filter",
-    transitionDuration: "900ms",
+    transitionProperty: "opacity, transform",
+    transitionDuration: "820ms",
     transitionTimingFunction: "var(--ease-out-strong)",
     transitionDelay: `${delay}ms`,
   });
@@ -36,6 +35,7 @@ export function HeroSection() {
   return (
     <section
       id="top"
+      data-webgl-exposed="true"
       aria-labelledby="hero-title"
       className="relative flex min-h-[100dvh] flex-col justify-between text-paper"
     >

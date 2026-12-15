@@ -29,3 +29,19 @@ export const webglBus: WebGLUniformBus = {
   iridescence: 0.38,
   preloaderDone: false,
 };
+
+/**
+ * Full-screen overlays (case study sheet, mobile menu) completely cover the
+ * background canvas, so it can stop rendering while they are open.
+ */
+export const OVERLAY_EVENT = "webrise:overlay";
+let overlayCount = 0;
+
+export function setOverlayOpen(open: boolean) {
+  overlayCount = Math.max(0, overlayCount + (open ? 1 : -1));
+  window.dispatchEvent(new CustomEvent(OVERLAY_EVENT, { detail: overlayCount > 0 }));
+}
+
+export function isOverlayOpen() {
+  return overlayCount > 0;
+}

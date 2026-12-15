@@ -90,6 +90,7 @@ function GlassWordmarkMesh({
       uMask: { value: mask },
       uTime: { value: 0 },
       uPointer: { value: new THREE.Vector2(0, 0) },
+      uPointerVelocity: { value: 0 },
       uTexel: { value: new THREE.Vector2(1 / MASK_W, 1 / MASK_H) },
     }),
     [mask]
@@ -105,6 +106,7 @@ function GlassWordmarkMesh({
     if (!mat) return;
     if (!reducedMotion) mat.uniforms.uTime.value += Math.min(delta, 0.05);
     mat.uniforms.uPointer.value.set(webglBus.pointerX, webglBus.pointerY);
+    mat.uniforms.uPointerVelocity.value = reducedMotion ? 0 : webglBus.pointerVelocity;
   });
 
   return (
@@ -150,9 +152,9 @@ export function FooterGlassWordmark({ text = "WEB RISE" }: { text?: string }) {
     >
       {mask && (
         <Canvas
-          dpr={[1, 2]}
+          dpr={[1, 1.25]}
           frameloop={inView && isTabVisible ? "always" : "never"}
-          gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
+          gl={{ alpha: true, antialias: false, powerPreference: "high-performance" }}
         >
           <GlassWordmarkMesh mask={mask} reducedMotion={reducedMotion} />
         </Canvas>

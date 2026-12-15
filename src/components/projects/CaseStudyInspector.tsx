@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, X } from "@phosphor-icons/react";
 import type { ProjectCaseStudy } from "@/data/projects";
 import { useSmoothScroll } from "@/providers/SmoothScrollProvider";
-import { webglBus } from "@/providers/WebGLStateStore";
+import { setOverlayOpen, webglBus } from "@/providers/WebGLStateStore";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 
 const FOCUSABLE =
@@ -37,11 +37,13 @@ export function CaseStudyInspector({
 
   useEffect(() => {
     setScrollLocked(true);
+    setOverlayOpen(true);
     webglBus.iridescenceTarget = 0.9;
     const raf = requestAnimationFrame(() => setOpen(true));
     closeRef.current?.focus({ preventScroll: true });
     return () => {
       cancelAnimationFrame(raf);
+      setOverlayOpen(false);
       setScrollLocked(false);
       webglBus.iridescenceTarget = 0.38;
     };

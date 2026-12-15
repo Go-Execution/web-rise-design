@@ -14,6 +14,7 @@ export const glassWordmarkFragmentShader = /* glsl */ `
   uniform sampler2D uMask;
   uniform float uTime;
   uniform vec2 uPointer;
+  uniform float uPointerVelocity;
   uniform vec2 uTexel;
 
   void main() {
@@ -39,8 +40,11 @@ export const glassWordmarkFragmentShader = /* glsl */ `
     float specA = pow(max(dot(normal, normalize(lightA + viewDir)), 0.0), 22.0);
     float specB = pow(max(dot(normal, normalize(lightB + viewDir)), 0.0), 14.0);
 
-    // Liquid metallic interior reflection bands
-    vec2 refractedUv = vUv + normal.xy * 0.08;
+    // Liquid metallic interior reflection bands + pointer ripple refraction
+    vec2 ptrUv = uPointer * 0.5 + 0.5;
+    float ptrDist = length((vUv - ptrUv) * vec2(3.2, 1.0));
+    float ptrRipple = sin(ptrDist * 18.0 - uTime * 5.0) * exp(-ptrDist * 2.6) * (0.04 + uPointerVelocity * 0.14);
+    vec2 refractedUv = vUv + normal.xy * 0.08 + ptrRipple;
     float chromeWave = sin(refractedUv.x * 16.0 + uTime * 1.1 + sin(refractedUv.y * 9.0 - uTime * 0.8) * 2.2);
     float band = smoothstep(-0.2, 0.85, chromeWave);
 

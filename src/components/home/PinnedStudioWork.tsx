@@ -87,7 +87,7 @@ export function PinnedStudioWork() {
           };
 
           if (reduce) {
-            gsap.set(words, { opacity: 1, filter: "none" });
+            gsap.set(words, { opacity: 1, y: 0 });
             if (isDesktop) {
               // Static fallback: show the showcase stage directly, no pin choreography.
               gsap.set(phaseA, { autoAlpha: 0 });
@@ -125,7 +125,7 @@ export function PinnedStudioWork() {
               );
             };
 
-            gsap.set(words, { opacity: 0.12, filter: "blur(6px)" });
+            gsap.set(words, { opacity: 0.14, y: 10, force3D: true });
             gsap.set(phaseB, { autoAlpha: 0, y: () => window.innerHeight * 0.08 });
 
             const tl = gsap.timeline({
@@ -134,7 +134,7 @@ export function PinnedStudioWork() {
                 trigger: section,
                 start: "top top",
                 end: "bottom bottom",
-                scrub: 0.6,
+                scrub: true,
                 invalidateOnRefresh: true,
                 onUpdate: (self) => updateActive(self.progress),
               },
@@ -144,7 +144,8 @@ export function PinnedStudioWork() {
               words,
               {
                 opacity: 1,
-                filter: "blur(0px)",
+                y: 0,
+                force3D: true,
                 duration: 0.6,
                 stagger: 3.4 / Math.max(words.length, 1),
               },
@@ -165,17 +166,18 @@ export function PinnedStudioWork() {
           // Mobile: scrubbed word reveal only; layout flows naturally.
           gsap.fromTo(
             words,
-            { opacity: 0.15, filter: "blur(4px)" },
+            { opacity: 0.16, y: 8, force3D: true },
             {
               opacity: 1,
-              filter: "blur(0px)",
+              y: 0,
+              force3D: true,
               ease: "none",
               stagger: 0.05,
               scrollTrigger: {
                 trigger: statement,
                 start: "top 82%",
                 end: "bottom 55%",
-                scrub: 0.5,
+                scrub: true,
               },
             }
           );
@@ -233,7 +235,7 @@ export function PinnedStudioWork() {
               />
             </span>
             {leadWords.map((w, i) => (
-              <span key={`l-${i}`} data-word className="inline-block will-change-[opacity,filter]">
+              <span key={`l-${i}`} data-word className="inline-block">
                 {w}&nbsp;
               </span>
             ))}
@@ -241,7 +243,7 @@ export function PinnedStudioWork() {
               <span
                 key={`t-${i}`}
                 data-word
-                className="inline-block text-muted will-change-[opacity,filter]"
+                className="inline-block text-muted"
               >
                 {w}&nbsp;
               </span>

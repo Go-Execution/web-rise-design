@@ -44,7 +44,8 @@ export function SmoothScrollProvider({
 
   useEffect(() => {
     const lenis = new Lenis({
-      lerp: reducedMotion ? 1 : 0.095,
+      lerp: reducedMotion ? 1 : 0.118,
+      wheelMultiplier: 1.0,
       smoothWheel: !reducedMotion,
       syncTouch: false,
     });
