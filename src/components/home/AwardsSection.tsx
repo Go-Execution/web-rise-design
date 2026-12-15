@@ -38,7 +38,7 @@ export function AwardsSection() {
       aria-labelledby="awards-heading"
       onPointerMove={handlePointerMove}
       onPointerLeave={() => setHoveredAward(null)}
-      className="relative bg-paper py-[var(--space-xl)] text-ink"
+      className="relative z-10 bg-paper py-[var(--space-xl)] text-ink"
     >
       <div className="site-grid">
         <div className="col-span-12 mb-[var(--space-md)]">

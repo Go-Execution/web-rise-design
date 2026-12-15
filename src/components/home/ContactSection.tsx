@@ -130,7 +130,7 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative border-t border-line bg-paper py-[var(--space-xl)] text-ink"
+      className="relative z-10 border-t border-line bg-paper py-[var(--space-xl)] text-ink"
     >
       <div className="site-grid gap-y-[var(--space-lg)]">
         {/* Sticky Left Inquiry Rail (CRZ.STUDIO /contact architecture on single page) */}

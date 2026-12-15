@@ -74,7 +74,7 @@ export function CapabilitiesSection() {
       id="capabilities"
       ref={sectionRef}
       aria-labelledby="capabilities-heading"
-      className="relative text-ink"
+      className="relative z-10 text-ink"
     >
       {/* Solid paper header + measurable agency proof strip */}
       <div className="bg-paper pt-[var(--space-xl)] pb-[var(--space-lg)]">

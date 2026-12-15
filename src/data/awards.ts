@@ -15,7 +15,7 @@ export const awards: AwardRow[] = [
     organization: "CSS Design Awards",
     project: "Vael Clinical Skin",
     year: "2026",
-    previewImage: "/projects/project-01.svg",
+    previewImage: "/projects/photo-01.jpg",
     badgeColor: "#246BFD",
   },
   {
@@ -24,7 +24,7 @@ export const awards: AwardRow[] = [
     organization: "Awwwards",
     project: "Web Rise Design",
     year: "2026",
-    previewImage: "/projects/project-02.svg",
+    previewImage: "/projects/photo-02.jpg",
     badgeColor: "#38D9FF",
   },
   {
@@ -33,7 +33,7 @@ export const awards: AwardRow[] = [
     organization: "CSS Design Awards",
     project: "Solis Architectural",
     year: "2026",
-    previewImage: "/projects/project-03.svg",
+    previewImage: "/projects/photo-03.jpg",
     badgeColor: "#7C3AED",
   },
   {
@@ -42,7 +42,7 @@ export const awards: AwardRow[] = [
     organization: "Digital Craft Index",
     project: "Kinetix Forged",
     year: "2025",
-    previewImage: "/projects/project-04.svg",
+    previewImage: "/projects/photo-04.jpg",
     badgeColor: "#246BFD",
   },
 ];

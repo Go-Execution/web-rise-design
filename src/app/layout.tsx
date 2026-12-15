@@ -49,7 +49,9 @@ export default function RootLayout({
           <GlobalWebGLCanvas />
           <StencilPreloader />
           <SiteHeader />
-          <main id="main-content">{children}</main>
+          <main id="main-content" className="relative">
+            {children}
+          </main>
           <SiteFooter />
         </SmoothScrollProvider>
       </body>

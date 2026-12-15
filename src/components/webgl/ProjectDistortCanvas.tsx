@@ -292,10 +292,14 @@ function getSharedEngine(): SharedCardRippleEngine {
 export function ProjectDistortCanvas({
   imageSrc,
   alt,
+  interactive = true,
+  parallax = false,
   className = "",
 }: {
   imageSrc: string;
   alt: string;
+  interactive?: boolean;
+  parallax?: boolean;
   className?: string;
 }) {
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -311,7 +315,7 @@ export function ProjectDistortCanvas({
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  const canUseWebGL = finePointer && !reducedMotion;
+  const canUseWebGL = finePointer && !reducedMotion && interactive;
 
   // Pre-rasterize & warm texture cache during browser idle time so hover is 0ms
   useEffect(() => {
@@ -368,24 +372,34 @@ export function ProjectDistortCanvas({
       onPointerLeave={onLeave}
       className={`relative aspect-video w-full overflow-hidden bg-[#0B1530] media-frame ${className}`}
     >
-      <img
-        src={imageSrc}
-        alt={alt}
-        className="h-full w-full object-cover select-none"
-        loading="lazy"
-        draggable={false}
-      />
       <div
-        ref={overlayRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          opacity: visible ? 1 : 0,
-          transitionProperty: "opacity",
-          transitionDuration: "180ms",
-          transitionTimingFunction: "var(--ease-out-strong)",
-        }}
-      />
+        data-card-parallax={parallax ? "true" : undefined}
+        className={
+          parallax
+            ? "relative -left-[8%] h-full w-[116%] will-change-transform"
+            : "relative h-full w-full"
+        }
+      >
+        <img
+          src={imageSrc}
+          alt={alt}
+          className="h-full w-full object-cover select-none"
+          loading="eager"
+          decoding="async"
+          draggable={false}
+        />
+        <div
+          ref={overlayRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            opacity: visible ? 1 : 0,
+            transitionProperty: "opacity",
+            transitionDuration: "180ms",
+            transitionTimingFunction: "var(--ease-out-strong)",
+          }}
+        />
+      </div>
     </div>
   );
 }
