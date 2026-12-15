@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#080F24"/>
+  <rect x="88" y="88" width="680" height="724" rx="24" fill="#0F1C3F" stroke="#246BFD" stroke-opacity="0.4"/>
+  <text x="140" y="168" fill="#38D9FF" font-family="monospace" font-size="14" letter-spacing="2">STEP 01 · SKIN DIAGNOSTIC</text>
+  <text x="140" y="238" fill="#F8FAFF" font-family="system-ui, sans-serif" font-size="38" font-weight="700">Barrier &amp; Hydration Matrix</text>
+  <rect x="140" y="294" width="576" height="94" rx="14" fill="#162856" stroke="#38D9FF"/>
+  <text x="174" y="348" fill="#F8FAFF" font-family="system-ui, sans-serif" font-size="20" font-weight="600">AM · Vitamin C15 + Ceramide Mist</text>
+  <rect x="140" y="412" width="576" height="94" rx="14" fill="#13224A"/>
+  <text x="174" y="466" fill="#B5C6E8" font-family="system-ui, sans-serif" font-size="20" font-weight="600">PM · Retinal 0.05% + Peptide Recovery</text>
+  <rect x="140" y="680" width="240" height="58" rx="29" fill="#246BFD"/>
+  <text x="186" y="716" fill="#F8FAFF" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Add 3-Step Kit · $148</text>
+
+  <rect x="832" y="88" width="680" height="724" rx="24" fill="#F8FAFF"/>
+  <text x="888" y="168" fill="#246BFD" font-family="monospace" font-size="14" letter-spacing="2">OUTCOME METRICS · 90 DAYS POST-LAUNCH</text>
+  <text x="888" y="310" fill="#080F24" font-family="system-ui, sans-serif" font-size="96" font-weight="700">+46%</text>
+  <text x="888" y="356" fill="#516182" font-family="system-ui, sans-serif" font-size="22">Increase in full routine bundle checkouts</text>
+  <line x1="888" y1="420" x2="1456" y2="420" stroke="#CFD8EA" stroke-width="2"/>
+  <text x="888" y="546" fill="#080F24" font-family="system-ui, sans-serif" font-size="84" font-weight="700">0.7s</text>
+  <text x="888" y="592" fill="#516182" font-family="system-ui, sans-serif" font-size="22">Median mobile Largest Contentful Paint across 4G</text>
+</svg>

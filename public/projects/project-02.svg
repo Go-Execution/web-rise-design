@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#060B1A"/>
+      <stop offset="55%" stop-color="#0D1836"/>
+      <stop offset="100%" stop-color="#071024"/>
+    </linearGradient>
+    <radialGradient id="beam2" cx="68%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#38D9FF" stop-opacity="0.5"/>
+      <stop offset="40%" stop-color="#246BFD" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#060B1A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg2)"/>
+  <rect width="1600" height="900" fill="url(#beam2)"/>
+
+  <ellipse cx="800" cy="795" rx="560" ry="34" fill="#000000" opacity="0.45"/>
+  <rect x="300" y="128" width="1000" height="624" rx="26" fill="#18223A" stroke="#33456E" stroke-width="3"/>
+  <rect x="322" y="150" width="956" height="578" rx="12" fill="#080F24"/>
+
+  <!-- Photometric Cone Graphic inside screen -->
+  <polygon points="1030,235 845,630 1215,630" fill="#38D9FF" opacity="0.14"/>
+  <polygon points="1030,235 910,630 1150,630" fill="#246BFD" opacity="0.22"/>
+  <rect x="985" y="215" width="90" height="22" rx="6" fill="#F8FAFF"/>
+  <line x1="830" y1="630" x2="1230" y2="630" stroke="#38D9FF" stroke-opacity="0.5" stroke-width="2"/>
+
+  <text x="372" y="204" fill="#F8FAFF" font-family="system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="3">SOLIS ARCHITECTURAL</text>
+  <text x="1035" y="204" fill="#8FA4CC" font-family="monospace" font-size="12">LUMINAIRES · IES FILES · SPEC</text>
+
+  <text x="372" y="294" fill="#38D9FF" font-family="monospace" font-size="13" letter-spacing="2">SERIES 04 · LINEAR RECESSED</text>
+  <text x="372" y="362" fill="#F8FAFF" font-family="system-ui, sans-serif" font-size="50" font-weight="700" letter-spacing="-1.5">Precision light</text>
+  <text x="372" y="418" fill="#F8FAFF" font-family="system-ui, sans-serif" font-size="50" font-weight="700" letter-spacing="-1.5">for quiet spaces.</text>
+
+  <!-- Spec pills -->
+  <rect x="372" y="466" width="108" height="34" rx="8" fill="#111F45" stroke="#246BFD"/>
+  <text x="392" y="488" fill="#F8FAFF" font-family="monospace" font-size="13">2700K CRI98</text>
+  <rect x="492" y="466" width="98" height="34" rx="8" fill="#111F45" stroke="#38D9FF"/>
+  <text x="512" y="488" fill="#38D9FF" font-family="monospace" font-size="13">24° BEAM</text>
+  <rect x="602" y="466" width="114" height="34" rx="8" fill="#111F45" stroke="#7C3AED"/>
+  <text x="620" y="488" fill="#D5BFFF" font-family="monospace" font-size="13">0-10V DALI</text>
+
+  <rect x="372" y="538" width="214" height="46" rx="10" fill="#246BFD"/>
+  <text x="398" y="566" fill="#F8FAFF" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Export IES &amp; Spec PDF →</text>
+
+  <text x="372" y="662" fill="#8FA4CC" font-family="monospace" font-size="13">1,420 INDEXED CONFIGURATIONS   ·   CHICAGO, IL</text>
+
+  <path d="M210 752 H1390 L1346 786 H254 Z" fill="#273452"/>
+  <rect x="210" y="746" width="1180" height="10" rx="4" fill="#465982"/>
+</svg>

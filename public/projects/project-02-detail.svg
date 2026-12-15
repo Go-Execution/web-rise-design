@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#070E21"/>
+  <rect x="88" y="88" width="1424" height="724" rx="24" fill="#0C1734" stroke="#38D9FF" stroke-opacity="0.32"/>
+  <text x="148" y="168" fill="#38D9FF" font-family="monospace" font-size="14" letter-spacing="2">PHOTOMETRIC SPECIFIER · INSTANT SCHEDULE BUILDER</text>
+  <text x="148" y="242" fill="#F8FAFF" font-family="system-ui, sans-serif" font-size="44" font-weight="700">1,420 Architectural Luminaires Indexed for Search</text>
+  <rect x="148" y="304" width="412" height="430" rx="18" fill="#080F24" stroke="#246BFD"/>
+  <text x="184" y="362" fill="#9BB3E0" font-family="monospace" font-size="13">COLOR TEMPERATURE</text>
+  <text x="184" y="418" fill="#F8FAFF" font-family="system-ui, sans-serif" font-size="36" font-weight="700">2700K / 3000K / 3500K</text>
+  <text x="184" y="518" fill="#9BB3E0" font-family="monospace" font-size="13">DELIVERED LUMENS</text>
+  <text x="184" y="572" fill="#38D9FF" font-family="system-ui, sans-serif" font-size="36" font-weight="700">1,150 lm / ft @ 98 CRI</text>
+  <rect x="604" y="304" width="848" height="430" rx="18" fill="#101F46"/>
+  <circle cx="1028" cy="518" r="148" fill="none" stroke="#38D9FF" stroke-width="3" stroke-dasharray="8 8"/>
+  <circle cx="1028" cy="518" r="96" fill="#246BFD" fill-opacity="0.25" stroke="#38D9FF" stroke-width="2"/>
+  <text x="652" y="688" fill="#F8FAFF" font-family="monospace" font-size="15">SKU: SLS-LIN4-27K-24D-BLK  ·  IES + REVIT BIM READY</text>
+</svg>

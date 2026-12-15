@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DCE8FF"/>
+      <stop offset="52%" stop-color="#EEF4FF"/>
+      <stop offset="100%" stop-color="#D2F2FF"/>
+    </linearGradient>
+    <linearGradient id="screen1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080F24"/>
+      <stop offset="60%" stop-color="#10214B"/>
+      <stop offset="100%" stop-color="#193A8A"/>
+    </linearGradient>
+    <linearGradient id="bottle1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38D9FF"/>
+      <stop offset="50%" stop-color="#246BFD"/>
+      <stop offset="100%" stop-color="#0E296B"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="72%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="#38D9FF" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#246BFD" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#080F24" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg1)"/>
+  <circle cx="250" cy="210" r="240" fill="#246BFD" opacity="0.08"/>
+  <circle cx="1360" cy="700" r="310" fill="#7C3AED" opacity="0.08"/>
+
+  <!-- MacBook Base Shadow -->
+  <ellipse cx="800" cy="795" rx="560" ry="34" fill="#080F24" opacity="0.18"/>
+
+  <!-- MacBook Display Lid -->
+  <rect x="300" y="128" width="1000" height="624" rx="26" fill="#131B2E" stroke="#2D3B5E" stroke-width="3"/>
+  <rect x="322" y="150" width="956" height="578" rx="12" fill="url(#screen1)"/>
+  <rect x="322" y="150" width="956" height="578" rx="12" fill="url(#orb1)"/>
+  <!-- Camera Notch -->
+  <rect x="758" y="150" width="84" height="14" rx="4" fill="#060A15"/>
+
+  <!-- Website UI Inside Screen -->
+  <text x="372" y="204" fill="#F8FAFF" font-family="system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="2">VAEL SKIN LAB</text>
+  <text x="980" y="204" fill="#9BB3E0" font-family="system-ui, sans-serif" font-size="13">ROUTINES   CLINICAL DATA   CART (2)</text>
+  <rect x="1166" y="186" width="76" height="26" rx="13" fill="#246BFD"/>
+  <text x="1183" y="203" fill="#F8FAFF" font-family="system-ui, sans-serif" font-size="11" font-weight="600">QUIZ</text>
+
+  <text x="372" y="294" fill="#38D9FF" font-family="monospace" font-size="13" letter-spacing="2">AM / PM BARRIER PROTOCOL</text>
+  <text x="372" y="360" fill="#F8FAFF" font-family="system-ui, sans-serif" font-size="52" font-weight="700" letter-spacing="-1.5">Clinical clarity</text>
+  <text x="372" y="418" fill="#F8FAFF" font-family="system-ui, sans-serif" font-size="52" font-weight="700" letter-spacing="-1.5">in three steps.</text>
+  <text x="372" y="468" fill="#B5C6E8" font-family="system-ui, sans-serif" font-size="17">Dermatologist-formulated peptide &amp; ceramide kits matched</text>
+  <text x="372" y="492" fill="#B5C6E8" font-family="system-ui, sans-serif" font-size="17">to skin barrier sensitivity in 45 seconds.</text>
+
+  <rect x="372" y="534" width="188" height="46" rx="23" fill="#F8FAFF"/>
+  <text x="404" y="562" fill="#080F24" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Build Routine →</text>
+
+  <text x="372" y="654" fill="#38D9FF" font-family="system-ui, sans-serif" font-size="28" font-weight="700">+46%</text>
+  <text x="372" y="676" fill="#8FA4CC" font-family="system-ui, sans-serif" font-size="12">KIT CHECKOUT LIFT</text>
+  <text x="518" y="654" fill="#F8FAFF" font-family="system-ui, sans-serif" font-size="28" font-weight="700">0.7s</text>
+  <text x="518" y="676" fill="#8FA4CC" font-family="system-ui, sans-serif" font-size="12">MOBILE LOAD TIME</text>
+
+  <!-- Rendered Serum Bottles Card -->
+  <rect x="896" y="254" width="320" height="418" rx="22" fill="#F8FAFF" fill-opacity="0.07" stroke="#38D9FF" stroke-opacity="0.28"/>
+  <rect x="962" y="346" width="76" height="228" rx="22" fill="url(#bottle1)"/>
+  <rect x="982" y="308" width="36" height="40" rx="8" fill="#E2ECFF"/>
+  <rect x="1068" y="384" width="84" height="190" rx="20" fill="#7C3AED" fill-opacity="0.85"/>
+  <rect x="1090" y="352" width="40" height="34" rx="7" fill="#E2ECFF"/>
+  <text x="932" y="626" fill="#F8FAFF" font-family="system-ui, sans-serif" font-size="15" font-weight="600">01 · Peptide Cellular Serum</text>
+  <text x="932" y="648" fill="#9BB3E0" font-family="monospace" font-size="12">30 ML  ·  $68 USD  ·  AUTO-REFILL</text>
+
+  <!-- MacBook Aluminum Lower Deck -->
+  <path d="M210 752 H1390 L1346 786 H254 Z" fill="#9AA9C4"/>
+  <rect x="210" y="746" width="1180" height="10" rx="4" fill="#CBD6EA"/>
+  <rect x="716" y="746" width="168" height="8" rx="4" fill="#7E8FA8"/>
+</svg>
