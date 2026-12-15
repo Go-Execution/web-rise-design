@@ -84,6 +84,7 @@ html.lenis body {
 
 html[data-loading="true"] {
   overflow: hidden;
+  background-color: #f8faff;
 }
 
 body {

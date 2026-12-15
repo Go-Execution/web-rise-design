@@ -2,36 +2,69 @@ import React from "react";
 
 export const WORDMARK_VIEWBOX = { w: 1360, h: 185 } as const;
 
+export interface GlyphSlot {
+  char: string;
+  x: number;
+  w: number;
+}
+
 /**
- * Full-bleed WEB RISE wordmark. textLength forces the glyph run to span the
- * exact viewBox width regardless of font metrics, so the preloader stencil and
- * the hero H1 occupy identical geometry and the handoff between them is exact.
+ * Deterministic per-glyph geometry spanning the exact 1360x185 viewBox so
+ * StencilPreloader (individual staggered rising glyphs) and HeroSection
+ * (settled stationary white wordmark) align to the sub-pixel during the
+ * curved upward curtain wipe.
  */
+export const WORDMARK_GLYPHS: readonly GlyphSlot[] = [
+  { char: "W", x: 4, w: 260 },
+  { char: "E", x: 280, w: 164 },
+  { char: "B", x: 460, w: 180 },
+  { char: "R", x: 716, w: 180 },
+  { char: "I", x: 912, w: 72 },
+  { char: "S", x: 1000, w: 174 },
+  { char: "E", x: 1190, w: 166 },
+] as const;
+
+const GLYPH_BASELINE_Y = 160;
+const GLYPH_FONT_SIZE = 198;
+
 export function WordmarkSvg({
   fill = "#F8FAFF",
   clipId,
   imageHref,
+  glyphOffsets,
   className = "",
 }: {
   fill?: string;
   clipId?: string;
   imageHref?: string;
+  /** Optional per-glyph Y offset in SVG viewBox units (0 = settled on baseline). */
+  glyphOffsets?: readonly number[];
   className?: string;
 }) {
-  const textProps = {
-    x: 4,
-    y: 158,
-    textLength: WORDMARK_VIEWBOX.w - 8,
-    lengthAdjust: "spacingAndGlyphs" as const,
-    fontSize: 200,
-    fontWeight: 800,
-    style: { fontFamily: "var(--font-display-stack)", letterSpacing: "-0.04em" },
-  };
+  const renderGlyphs = (glyphFill?: string) =>
+    WORDMARK_GLYPHS.map((slot, idx) => {
+      const dy = glyphOffsets ? (glyphOffsets[idx] ?? 0) : 0;
+      return (
+        <text
+          key={`${slot.char}-${idx}`}
+          x={slot.x}
+          y={GLYPH_BASELINE_Y + dy}
+          textLength={slot.w}
+          lengthAdjust="spacingAndGlyphs"
+          fontSize={GLYPH_FONT_SIZE}
+          fontWeight={800}
+          fill={glyphFill}
+          style={{ fontFamily: "var(--font-display-stack)" }}
+        >
+          {slot.char}
+        </text>
+      );
+    });
 
   return (
     <svg
       viewBox={`0 0 ${WORDMARK_VIEWBOX.w} ${WORDMARK_VIEWBOX.h}`}
-      className={`block h-auto w-full ${className}`}
+      className={`block h-auto w-full overflow-visible ${className}`}
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
       focusable="false"
@@ -39,17 +72,21 @@ export function WordmarkSvg({
       {clipId ? (
         <>
           <defs>
-            <clipPath id={clipId}>
-              <text {...textProps}>WEB RISE</text>
-            </clipPath>
+            <clipPath id={clipId}>{renderGlyphs()}</clipPath>
           </defs>
           <g clipPath={`url(#${clipId})`}>
-            <rect width={WORDMARK_VIEWBOX.w} height={WORDMARK_VIEWBOX.h} fill={fill} />
+            <rect
+              x="0"
+              y="0"
+              width={WORDMARK_VIEWBOX.w}
+              height={WORDMARK_VIEWBOX.h + 260}
+              fill={fill}
+            />
             {imageHref && (
               <image
                 href={imageHref}
                 x="0"
-                y="-290"
+                y="-220"
                 width={WORDMARK_VIEWBOX.w}
                 height="765"
                 preserveAspectRatio="xMidYMid slice"
@@ -58,9 +95,7 @@ export function WordmarkSvg({
           </g>
         </>
       ) : (
-        <text {...textProps} fill={fill}>
-          WEB RISE
-        </text>
+        renderGlyphs(fill)
       )}
     </svg>
   );

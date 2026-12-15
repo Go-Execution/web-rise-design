@@ -57,19 +57,9 @@ export function HeroSection() {
       </div>
 
       <div className="px-[var(--spacing-margin)] pb-[var(--space-sm)]">
-        <h1 id="hero-title" className="line-mask">
+        <h1 id="hero-title">
           <span className="sr-only">Web Rise Design</span>
-          <span
-            className="block"
-            style={{
-              transform: ready ? "translate3d(0,0,0)" : "translate3d(0,102%,0)",
-              transitionProperty: "transform",
-              transitionDuration: "1100ms",
-              transitionTimingFunction: "var(--ease-curtain)",
-            }}
-          >
-            <WordmarkSvg fill="#F8FAFF" />
-          </span>
+          <WordmarkSvg fill="#F8FAFF" />
         </h1>
       </div>
     </section>
